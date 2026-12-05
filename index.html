@@ -1201,7 +1201,7 @@
               <p class="dev-notice-text">
                 A classic Snake game made for your smartwatch. Built for quick play right on your wrist.
               </p>
-              <a class="inspect-trigger-btn" href="https://gscnet.go.ro/shared/idk-xxxxxxx" style="margin-top:1rem;" aria-label="Download Snake for Wear OS APK">
+              <a class="inspect-trigger-btn" href="https://gscnet.go.ro/shared/idk-xxxxxxx" target="_blank" rel="noopener noreferrer" style="margin-top:1rem;" aria-label="Download Snake for Wear OS APK from GSCNet">
                 Download APK
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1527,46 +1527,63 @@
       });
 
       // 4. Scroll-Spy Active Navigation Highlighting
-      const sections = document.querySelectorAll('section[id]');
+      const sections = Array.from(document.querySelectorAll('section[id]'));
       const allNavLinks = document.querySelectorAll('[data-nav]');
 
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const currentId = entry.target.getAttribute('id');
-              allNavLinks.forEach((link) => {
-                link.classList.toggle('active', link.getAttribute('data-nav') === currentId);
-              });
-            }
+      function setActiveNavigation(currentId) {
+        allNavLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-nav') === currentId);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveNavigation(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+
+        sections.forEach((section) => sectionObserver.observe(section));
+      } else {
+        // Older mobile browsers: keep navigation working without IntersectionObserver.
+        function updateActiveNavigation() {
+          const marker = window.scrollY + window.innerHeight * 0.4;
+          let currentId = 'home';
+          sections.forEach((section) => {
+            if (section.offsetTop <= marker) currentId = section.id;
           });
-        },
-        {
-          rootMargin: '-35% 0px -55% 0px',
-          threshold: 0
+          setActiveNavigation(currentId);
         }
-      );
+        window.addEventListener('scroll', updateActiveNavigation, { passive: true });
+        updateActiveNavigation();
+      }
 
-      sections.forEach((sec) => sectionObserver.observe(sec));
-
-      // 5. Dignified Scroll Reveal Animations
+      // 5. Scroll Reveal Animations, with a fallback for older browsers.
       const revealEls = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
-        }
-      );
 
-      revealEls.forEach((el) => revealObserver.observe(el));
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
     })();
   </script>
 </body>
