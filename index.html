@@ -1013,6 +1013,57 @@
       color: var(--text-primary);
     }
 
+    .footer-supporter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .footer-supporter-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      align-items: flex-start;
+    }
+
+    .footer-supporter-label {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-supporter-name {
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .footer-supporter-logo {
+      display: block;
+      width: 112px;
+      max-height: 48px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.82;
+      transition: opacity var(--transition-fast);
+    }
+
+    .footer-supporter-link:hover .footer-supporter-logo {
+      opacity: 1;
+    }
+
+    @media (max-width: 480px) {
+      .footer-supporter-copy { align-items: center; }
+    }
+
     /* ==========================================================================
        9. SUBTLE SCROLL REVEAL UTILITIES
        ========================================================================== */
@@ -1401,6 +1452,18 @@
         <a href="#wear-os" class="footer-link">Wear OS</a>
         <a href="#android" class="footer-link">Android Phones</a>
       </nav>
+    </div>
+
+    <div class="container">
+      <div class="footer-supporter">
+        <a class="footer-supporter-link" href="https://gscnet.go.ro/" target="_blank" rel="noopener noreferrer" aria-label="Visit GSC Studios at GSCNet">
+          <img class="footer-supporter-logo" src="https://gscnet.go.ro/static/logo.png" alt="GSC Studios logo" loading="lazy" />
+        </a>
+        <div class="footer-supporter-copy">
+          <span class="footer-supporter-label">Hosting Partner</span>
+          <a class="footer-supporter-name" href="https://gscnet.go.ro/" target="_blank" rel="noopener noreferrer">GSC Studios · GSCNet</a>
+        </div>
+      </div>
     </div>
   </footer>
 
