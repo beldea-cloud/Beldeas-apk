@@ -1,115 +1,1554 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101110">
-  <meta name="description" content="Beldea's APKs — independent apps for Android phones and Wear OS watches.">
-  <title>Beldea's APKs — Apps by Beldea</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Beldea's APKs — Independent app development for Android and Wear OS." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>Beldea's APKs — Apps made for your devices.</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
-    :root{color-scheme:dark;--bg:#101110;--panel:#171917;--panel2:#1d201d;--line:#292d29;--muted:#a0a69f;--white:#f4f6f2;--green:#a4e66b;--green2:#c3f49a}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0d}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em}
-    .mark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#111;font-size:21px;font-weight:900;box-shadow:0 0 28px #a4e66b20}
-    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:550;letter-spacing:.13em;text-transform:uppercase;margin-top:-3px}
-    nav{display:flex;gap:25px;color:#c5cbc3;font-size:13px}
-    nav a:hover{color:var(--green)}
-    .hero{padding:105px 0 86px;max-width:760px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.075em;margin:23px 0 22px;font-weight:760}
-    h1 span{color:var(--green)}
-    .intro{color:var(--muted);font-size:17px;max-width:510px;margin:0}
-    .hero-foot{display:flex;align-items:center;gap:14px;margin-top:35px;font-size:12px;color:#c2c8c0}
-    .line{height:1px;width:42px;background:var(--green)}
-    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
-    h2{font-size:25px;letter-spacing:-.045em;margin:0}
-    .section-head p{margin:0;color:var(--muted);font-size:12px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:100px}
-    .category{position:relative;overflow:hidden;text-align:left;background:linear-gradient(145deg,#1b1f1b,#151715);border:1px solid var(--line);border-radius:18px;padding:27px;min-height:245px;cursor:pointer;transition:border-color .2s,transform .2s}
-    .category:hover{border-color:#a4e66b80;transform:translateY(-3px)}
-    .cat-icon{width:45px;height:45px;border:1px solid #a4e66b45;background:#a4e66b10;border-radius:14px;display:grid;place-items:center;color:var(--green);margin-bottom:28px}
-    .cat-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    .category h3{font-size:22px;letter-spacing:-.04em;margin:0 0 5px}
-    .category p{color:var(--muted);font-size:13px;margin:0}
-    .arrow{position:absolute;right:26px;bottom:26px;color:var(--green);font-size:22px}
-    .status{display:inline-flex;align-items:center;gap:7px;margin-top:18px;border:1px solid #a4e66b35;border-radius:99px;padding:5px 9px;color:var(--green2);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    .status:before{content:"";width:5px;height:5px;background:var(--green);border-radius:50%}
-    .about{border-top:1px solid var(--line);padding:30px 0 65px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
-    .about strong{color:var(--white);font-weight:650}
-    .modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:20px;z-index:5}
-    .modal.open{display:grid}
-    .dialog{width:min(390px,100%);background:#191c19;border:1px solid #343a33;border-radius:20px;padding:30px;text-align:center;box-shadow:0 24px 90px #0009}
-    .dialog .cat-icon{margin:0 auto 20px}
-    .dialog h2{font-size:27px}
-    .dialog p{color:var(--muted);font-size:14px;margin:9px 0 22px}
-    .beta{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
-    .close{background:#252a25;border:1px solid #3a4039;color:var(--white);border-radius:10px;padding:10px 20px;font:inherit;cursor:pointer}
-    @media(max-width:650px){.wrap{width:min(100% - 32px,520px)}header{height:68px}nav{gap:14px;font-size:11px}.hero{padding:82px 0 70px}.intro{font-size:15px}.grid{grid-template-columns:1fr;gap:12px;margin-bottom:75px}.category{min-height:215px;padding:23px}.about{padding-bottom:35px;flex-direction:column;gap:8px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-canvas: #0B0C0E;
+      --bg-surface: #121418;
+      --bg-surface-hover: #171A20;
+      --bg-elevated: #181B21;
+      --border-subtle: #1F2329;
+      --border-strong: #2E343E;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --brand-forest: #0E4829;
+      --accent-emerald: #10B981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.12);
+      --accent-emerald-border: rgba(16, 185, 129, 0.32);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      --header-height: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Subtle architectural grid backdrop */
+    .studio-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 64px 64px;
+      background-position: center top;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & SHARED UI ATOMS
+       ========================================================================== */
+    .mono-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+      flex-shrink: 0;
+    }
+
+    .status-dot.pulse {
+      animation: subtlePulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background: var(--border-subtle);
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       3. STICKY NAVIGATION HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: rgba(11, 12, 14, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      transition: opacity var(--transition-fast);
+    }
+
+    .brand-link:hover {
+      opacity: 0.88;
+    }
+
+    .brand-mark-sm {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    @media (min-width: 680px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--accent-emerald);
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+    }
+
+    @media (min-width: 680px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: rgba(11, 12, 14, 0.98);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem 1.5rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      animation: drawerSlide 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes drawerSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (HOME)
+       ========================================================================== */
+    .hero-section {
+      padding: 4.5rem 0 5rem;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 6.5rem 0 6.5rem;
+      }
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 720px;
+    }
+
+    .hero-emblem-wrap {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.75);
+      animation: heroEmblemIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (min-width: 768px) {
+      .hero-emblem-wrap {
+        width: 104px;
+        height: 104px;
+        border-radius: 26px;
+        margin-bottom: 2.25rem;
+      }
+    }
+
+    @keyframes heroEmblemIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-emblem-svg {
+      width: 68%;
+      height: 68%;
+      display: block;
+    }
+
+    .hero-brand-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 3.25rem;
+    }
+
+    /* Two Large Platform Cards */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    @media (min-width: 720px) {
+      .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .platform-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 1.75rem;
+      min-height: 216px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition:
+        transform var(--transition-smooth),
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
+    }
+
+    @media (min-width: 768px) {
+      .platform-card {
+        padding: 2.15rem;
+        min-height: 240px;
+      }
+    }
+
+    .platform-card:hover,
+    .platform-card:focus-visible {
+      transform: translateY(-3px);
+      background: var(--bg-surface-hover);
+      border-color: var(--accent-emerald-border);
+      outline: none;
+    }
+
+    .platform-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+
+    .platform-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .platform-card:hover .platform-icon-box {
+      border-color: var(--accent-emerald-border);
+      color: var(--accent-emerald);
+    }
+
+    .platform-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .platform-card:hover .platform-arrow {
+      color: var(--accent-emerald);
+      border-color: var(--border-subtle);
+      transform: translate(2px, -2px);
+    }
+
+    .platform-card-title {
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .platform-card-desc {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. DEVICE SHOWCASE SECTIONS (WEAR OS & ANDROID PHONES)
+       ========================================================================== */
+    .showcase-section {
+      padding: 5rem 0;
+      scroll-margin-top: var(--header-height);
+    }
+
+    @media (min-width: 768px) {
+      .showcase-section {
+        padding: 6.5rem 0;
+      }
+    }
+
+    .showcase-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .showcase-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 4rem;
+      }
+
+      .showcase-layout.reverse .showcase-info {
+        order: 2;
+      }
+
+      .showcase-layout.reverse .showcase-stage {
+        order: 1;
+      }
+    }
+
+    .showcase-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .showcase-title {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-top: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .showcase-copy {
+      font-size: 1.025rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 460px;
+    }
+
+    .dev-notice-box {
+      width: 100%;
+      max-width: 460px;
+      padding: 1.15rem 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .dev-notice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .dev-notice-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dev-notice-state {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .dev-notice-state.is-beta {
+      color: var(--accent-emerald);
+    }
+
+    .dev-notice-text {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .inspect-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .inspect-trigger-btn:hover {
+      border-color: var(--accent-emerald-border);
+      background: var(--bg-surface-hover);
+    }
+
+    .inspect-trigger-btn.active {
+      border-color: var(--accent-emerald-border);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    /* Hardware Stage Container */
+    .showcase-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      position: relative;
+    }
+
+    .stage-caption {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       6. ARCHITECTURAL HARDWARE MOCKUPS (NO GIMMICKS, PURE INDUSTRIAL PRECISION)
+       ========================================================================== */
+
+    /* --- A. WEAR OS SMARTWATCH MOCKUP --- */
+    .watch-hardware-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform var(--transition-smooth);
+    }
+
+    .watch-hardware-wrap:hover,
+    .watch-hardware-wrap:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* Minimal Matte Fluorocarbon Band Stubs */
+    .watch-strap {
+      width: 112px;
+      height: 36px;
+      background: #14171C;
+      border-left: 1px solid #242932;
+      border-right: 1px solid #242932;
+    }
+
+    .watch-strap.top {
+      border-top: 1px solid #242932;
+      border-radius: 14px 14px 0 0;
+      margin-bottom: -8px;
+    }
+
+    .watch-strap.bottom {
+      border-bottom: 1px solid #242932;
+      border-radius: 0 0 14px 14px;
+      margin-top: -8px;
+    }
+
+    /* Circular Dark Brushed Titanium Case */
+    .watch-case {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      border-radius: 50%;
+      background: #181B20;
+      border: 2px solid #2D333D;
+      padding: 13px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      transition: border-color var(--transition-fast);
+    }
+
+    .watch-hardware-wrap:hover .watch-case,
+    .watch-hardware-wrap.is-active .watch-case {
+      border-color: var(--accent-emerald-border);
+    }
+
+    /* Tactile Side Crown & Pusher */
+    .watch-crown {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 34px;
+      background: #282D37;
+      border: 1px solid #3A414E;
+      border-left: none;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .watch-pusher {
+      position: absolute;
+      right: -6px;
+      top: 28%;
+      width: 5px;
+      height: 20px;
+      background: #222730;
+      border: 1px solid #343B47;
+      border-left: none;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Circular AMOLED Display */
+    .watch-oled {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #060708;
+      border: 1px solid #1C2026;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .watch-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .watch-logo {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 0.65rem;
+    }
+
+    .watch-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .watch-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .beta-pill-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--accent-emerald-soft);
+      border: 1px solid var(--accent-emerald-border);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent-emerald);
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- B. MODERN ANDROID PHONE MOCKUP --- */
+    .phone-hardware-wrap {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform var(--transition-smooth);
+    }
+
+    .phone-hardware-wrap:hover,
+    .phone-hardware-wrap:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* Flat-Rail Architectural Chassis */
+    .phone-chassis {
+      position: relative;
+      width: 256px;
+      height: 468px;
+      border-radius: 36px;
+      background: #171A20;
+      border: 2px solid #2D333D;
+      padding: 11px;
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      transition: border-color var(--transition-fast);
+    }
+
+    .phone-hardware-wrap:hover .phone-chassis,
+    .phone-hardware-wrap.is-active .phone-chassis {
+      border-color: var(--accent-emerald-border);
+    }
+
+    /* Side Hardware Buttons */
+    .phone-btn-power {
+      position: absolute;
+      right: -5px;
+      top: 112px;
+      width: 3px;
+      height: 36px;
+      background: #323945;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .phone-btn-vol {
+      position: absolute;
+      right: -5px;
+      top: 164px;
+      width: 3px;
+      height: 62px;
+      background: #323945;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* Edge-to-Edge OLED Screen */
+    .phone-oled {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      background: #07080A;
+      border: 1px solid #1C2026;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.95rem 1.15rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Minimal Top Status Bar & Camera Punch */
+    .phone-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      position: relative;
+      height: 18px;
+    }
+
+    .phone-camera-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #12151A;
+      border: 1px solid #222730;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Phone Screen Center Content */
+    .phone-screen-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1;
+      padding: 1rem 0;
+    }
+
+    .phone-logo {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 1.1rem;
+    }
+
+    .phone-app-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .phone-app-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 190px;
+      margin-bottom: 1.25rem;
+    }
+
+    .phone-action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .phone-hardware-wrap:hover .phone-action-chip {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* Phone Gesture Pill */
+    .phone-gesture-bar {
+      width: 78px;
+      height: 4px;
+      border-radius: 4px;
+      background: #262B34;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       7. FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3rem 0 3.5rem;
+      background: #090A0C;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-copyright {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 1.75rem;
+    }
+
+    .footer-link {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       9. SUBTLE SCROLL REVEAL UTILITIES
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .status-dot.pulse { animation: none; }
+    }
   </style>
 </head>
-<body>
-  <header class="wrap">
-    <a class="brand" href="#" aria-label="Beldea's APKs home">
-      <span class="mark">B</span><span>beldea's apks<small>independent app studio</small></span>
-    </a>
-    <nav><a href="#apps">Apps</a><a href="#about">About</a></nav>
+<body class="studio-grid-bg">
+
+  <!-- Reusable SVG Definition for the Exact Beldea Brand Mark -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <g id="beldea-emblem">
+        <!-- Back White Triangle Pointing Right -->
+        <path d="M 32 14 C 32 9.5 37 6.8 40.9 9.1 L 85.4 35.1 C 89.2 37.3 89.2 42.7 85.4 44.9 L 40.9 70.9 C 37 73.2 32 70.5 32 66 Z" fill="#F1F5F9" />
+        <!-- Front Deep Forest Green Triangle Pointing Left -->
+        <path d="M 68 14 C 68 9.5 63 6.8 59.1 9.1 L 14.6 35.1 C 10.8 37.3 10.8 42.7 14.6 44.9 L 59.1 70.9 C 63 73.2 68 70.5 68 66 Z" fill="#0E4829" />
+        <!-- Bold Centered Geometric "B" -->
+        <text x="48.5" y="51.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="32" letter-spacing="-0.03em">B</text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="Beldea's APKs Home">
+        <svg class="brand-mark-sm" viewBox="0 0 100 80" aria-hidden="true">
+          <use href="#beldea-emblem"></use>
+        </svg>
+        <span>Beldea's APKs</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link" data-nav="home">Home</a>
+        <a href="#wear-os" class="nav-link" data-nav="wear-os">Wear OS</a>
+        <a href="#android" class="nav-link" data-nav="android">Android Phones</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg id="menuIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="6" y1="18" x2="18" y2="6"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow"><span class="dot"></span> A small independent studio</div>
-      <h1>Apps made<br>with <span>purpose.</span></h1>
-      <p class="intro">A growing collection of apps and experiences for Android phones and Wear OS watches. Built independently by Beldea.</p>
-      <div class="hero-foot"><span class="line"></span> Explore what we're building</div>
-    </section>
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#home" class="mobile-nav-link" data-nav="home">
+      <span>Home</span>
+      <span style="color:var(--text-muted);font-size:0.85rem;">01</span>
+    </a>
+    <a href="#wear-os" class="mobile-nav-link" data-nav="wear-os">
+      <span>Wear OS</span>
+      <span style="color:var(--text-muted);font-size:0.85rem;">02</span>
+    </a>
+    <a href="#android" class="mobile-nav-link" data-nav="android">
+      <span>Android Phones</span>
+      <span style="color:var(--text-muted);font-size:0.85rem;">03</span>
+    </a>
+  </nav>
 
-    <section id="apps">
-      <div class="section-head"><h2>Explore platforms</h2><p>Choose your device</p></div>
-      <div class="grid">
-        <button class="category" type="button" data-platform="Wear OS">
-          <span class="cat-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="4"/><path d="M9 2.5V1h6v1.5M9 21.5V23h6v-1.5M10 7h4"/></svg></span>
-          <h3>For watches</h3><p>Small-screen apps. Made for your wrist.</p>
-          <span class="status">In development</span><span class="arrow">↗</span>
-        </button>
-        <button class="category" type="button" data-platform="Android phones">
-          <span class="cat-icon"><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></svg></span>
-          <h3>For phones</h3><p>Useful tools and experiences for Android.</p>
-          <span class="status">In development</span><span class="arrow">↗</span>
-        </button>
+  <main>
+    <!-- ======================================================================
+         1. HOME / HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-emblem-wrap" aria-hidden="true">
+            <svg class="hero-emblem-svg" viewBox="0 0 100 80">
+              <use href="#beldea-emblem"></use>
+            </svg>
+          </div>
+
+          <span class="hero-brand-eyebrow">Beldea's APKs</span>
+          <h1 class="hero-title">Apps made for your devices.</h1>
+          <p class="hero-subtitle">
+            Independent app development for Android and Wear OS.
+          </p>
+        </div>
+
+        <!-- Two Large Platform Cards -->
+        <div class="platform-grid">
+          <a href="#wear-os" class="platform-card reveal">
+            <div class="platform-card-top">
+              <div class="platform-icon-box" aria-hidden="true">
+                <!-- Minimal Watch Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <polyline points="12 10 12 12 13.5 13"></polyline>
+                  <path d="M9.5 6.5L10 3h4l.5 3.5"></path>
+                  <path d="M14.5 17.5L14 21h-4l-.5-3.5"></path>
+                </svg>
+              </div>
+              <span class="platform-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h2 class="platform-card-title">Wear OS</h2>
+              <p class="platform-card-desc">
+                Glanceable utilities and watch software engineered specifically for circular OLED displays and low-power efficiency.
+              </p>
+            </div>
+          </a>
+
+          <a href="#android" class="platform-card reveal">
+            <div class="platform-card-top">
+              <div class="platform-icon-box" aria-hidden="true">
+                <!-- Minimal Phone Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                  <line x1="11" y1="18" x2="13" y2="18"></line>
+                </svg>
+              </div>
+              <span class="platform-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h2 class="platform-card-title">Android Phones</h2>
+              <p class="platform-card-desc">
+                Native mobile applications crafted with responsive performance, clean typography, and zero unnecessary bloat.
+              </p>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
-    <footer class="about" id="about"><span><strong>Beldea's APKs</strong> · Independent Android development</span><span>Made with care. More coming soon.</span></footer>
+    <hr class="section-divider" />
+
+    <!-- ======================================================================
+         2. WEAR OS SECTION
+         ====================================================================== -->
+    <section id="wear-os" class="showcase-section">
+      <div class="container">
+        <div class="showcase-layout">
+          <div class="showcase-info reveal">
+            <span class="mono-tag">
+              <span class="status-dot pulse"></span>
+              Wear OS Platform
+            </span>
+            <h2 class="showcase-title">Built for the wrist.</h2>
+            <p class="showcase-copy">
+              Dedicated smartwatch applications designed around instant interaction, true-black OLED contrast, and minimal battery overhead.
+            </p>
+
+            <div class="dev-notice-box">
+              <div class="dev-notice-header">
+                <span class="dev-notice-label">Release Status</span>
+                <span class="dev-notice-state" id="wearStatusReadout">In Development</span>
+              </div>
+              <p class="dev-notice-text" id="wearStatusDesc">
+                Our initial suite of Wear OS applications is currently in active development and internal testing.
+              </p>
+            </div>
+
+            <button type="button" class="inspect-trigger-btn" id="wearTriggerBtn" aria-pressed="false">
+              <span>Inspect Smartwatch Preview</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Interactive Smartwatch Mockup Stage -->
+          <div class="showcase-stage reveal">
+            <div
+              class="watch-hardware-wrap"
+              id="watchMockup"
+              role="button"
+              tabindex="0"
+              aria-label="Wear OS Smartwatch Preview — Click to view release status"
+              aria-pressed="false"
+            >
+              <div class="watch-strap top" aria-hidden="true"></div>
+
+              <div class="watch-case">
+                <div class="watch-pusher" aria-hidden="true"></div>
+                <div class="watch-crown" aria-hidden="true"></div>
+
+                <div class="watch-oled">
+                  <!-- Default State -->
+                  <div class="watch-view" id="watchDefaultView">
+                    <svg class="watch-logo" viewBox="0 0 100 80" aria-hidden="true">
+                      <use href="#beldea-emblem"></use>
+                    </svg>
+                    <div class="watch-label">Beldea Wear</div>
+                    <div class="watch-sub">TAP DISPLAY</div>
+                  </div>
+
+                  <!-- Clicked State: Incoming (Beta) -->
+                  <div class="watch-view" id="watchBetaView" style="display:none;">
+                    <div class="beta-pill-inline">
+                      <span class="status-dot pulse"></span>
+                      <span>Incoming (Beta)</span>
+                    </div>
+                    <div class="watch-label" style="font-size:0.82rem;">In Development</div>
+                    <div class="watch-sub" style="margin-top:0.2rem;">WEAR OS 4+</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="watch-strap bottom" aria-hidden="true"></div>
+            </div>
+
+            <p class="stage-caption" id="watchStageCaption">Click the smartwatch display to check release channel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- ======================================================================
+         3. ANDROID PHONES SECTION
+         ====================================================================== -->
+    <section id="android" class="showcase-section">
+      <div class="container">
+        <div class="showcase-layout reverse">
+          <div class="showcase-info reveal">
+            <span class="mono-tag">
+              <span class="status-dot pulse"></span>
+              Android Platform
+            </span>
+            <h2 class="showcase-title">Engineered for Android.</h2>
+            <p class="showcase-copy">
+              Modern Android phone applications built with clean architecture, smooth frame pacing, and respect for your device's resources.
+            </p>
+
+            <div class="dev-notice-box">
+              <div class="dev-notice-header">
+                <span class="dev-notice-label">Release Status</span>
+                <span class="dev-notice-state" id="phoneStatusReadout">In Development</span>
+              </div>
+              <p class="dev-notice-text" id="phoneStatusDesc">
+                Our Android phone applications are currently in development. Early builds are being prepared for beta release.
+              </p>
+            </div>
+
+            <button type="button" class="inspect-trigger-btn" id="phoneTriggerBtn" aria-pressed="false">
+              <span>Inspect Phone Preview</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Interactive Android Phone Mockup Stage -->
+          <div class="showcase-stage reveal">
+            <div
+              class="phone-hardware-wrap"
+              id="phoneMockup"
+              role="button"
+              tabindex="0"
+              aria-label="Android Phone Preview — Click to view release status"
+              aria-pressed="false"
+            >
+              <div class="phone-chassis">
+                <div class="phone-btn-power" aria-hidden="true"></div>
+                <div class="phone-btn-vol" aria-hidden="true"></div>
+
+                <div class="phone-oled">
+                  <!-- Top Status Bar -->
+                  <div class="phone-status-bar" aria-hidden="true">
+                    <span>12:00</span>
+                    <span class="phone-camera-dot"></span>
+                    <span>5G</span>
+                  </div>
+
+                  <!-- Default State -->
+                  <div class="phone-screen-body" id="phoneDefaultView">
+                    <svg class="phone-logo" viewBox="0 0 100 80" aria-hidden="true">
+                      <use href="#beldea-emblem"></use>
+                    </svg>
+                    <div class="phone-app-title">Beldea's APKs</div>
+                    <p class="phone-app-sub">Native Android applications currently in development.</p>
+                    <span class="phone-action-chip">Tap screen for build status</span>
+                  </div>
+
+                  <!-- Clicked State: Incoming (Beta) -->
+                  <div class="phone-screen-body" id="phoneBetaView" style="display:none;">
+                    <div class="beta-pill-inline" style="margin-bottom:0.85rem;font-size:0.78rem;padding:0.42rem 0.95rem;">
+                      <span class="status-dot pulse"></span>
+                      <span>Incoming (Beta)</span>
+                    </div>
+                    <div class="phone-app-title">In Development</div>
+                    <p class="phone-app-sub" style="margin-bottom:0;">
+                      First public beta APKs are actively being finalized for Android devices.
+                    </p>
+                  </div>
+
+                  <!-- Bottom Navigation Pill -->
+                  <div class="phone-gesture-bar" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="stage-caption" id="phoneStageCaption">Click the phone screen to check release channel</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="dialog">
-      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/></svg></div>
-      <div class="beta">Incoming · Beta</div>
-      <h2 id="modal-title">Coming soon.</h2>
-      <p id="modal-copy">We're working on something for this platform. Check back soon.</p>
-      <button class="close" type="button" id="close">Got it</button>
+  <!-- ========================================================================
+       4. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand-link" aria-label="Beldea's APKs">
+          <svg class="brand-mark-sm" viewBox="0 0 100 80" aria-hidden="true">
+            <use href="#beldea-emblem"></use>
+          </svg>
+          <span>Beldea's APKs</span>
+        </a>
+        <p class="footer-copyright">
+          &copy; <span id="currentYear">2026</span> Beldea's APKs. All rights reserved.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#wear-os" class="footer-link">Wear OS</a>
+        <a href="#android" class="footer-link">Android Phones</a>
+      </nav>
     </div>
-  </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — INTERACTIVITY, NAVIGATION & ACCESSIBILITY
+       ======================================================================== -->
   <script>
-    const modal=document.getElementById('modal');
-    const title=document.getElementById('modal-title');
-    const copy=document.getElementById('modal-copy');
-    document.querySelectorAll('[data-platform]').forEach(card=>card.addEventListener('click',()=>{
-      const platform=card.dataset.platform;
-      title.textContent=platform;
-      copy.textContent='Incoming (Beta). Apps for '+platform+' are currently in development. Check back soon.';
-      modal.classList.add('open');
-    }));
-    document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
-    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+    (function () {
+      'use strict';
+
+      // 1. Dynamic Footer Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Mobile Drawer Navigation
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setDrawerState(isOpen) {
+        mobileDrawer.classList.toggle('open', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuIconOpen.style.display = isOpen ? 'none' : 'block';
+        menuIconClose.style.display = isOpen ? 'block' : 'none';
+      }
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isCurrentlyOpen = mobileDrawer.classList.contains('open');
+          setDrawerState(!isCurrentlyOpen);
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => setDrawerState(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            setDrawerState(false);
+            mobileMenuBtn.focus();
+          }
+        });
+      }
+
+      // 3. Interactive Hardware Mockup State Controller ("Incoming (Beta)")
+      function bindDeviceInteraction({
+        mockupEl,
+        triggerBtnEl,
+        defaultViewEl,
+        betaViewEl,
+        statusReadoutEl,
+        statusDescEl,
+        captionEl,
+        defaultStatusText,
+        defaultDescText,
+        betaDescText,
+        defaultCaption,
+        activeCaption
+      }) {
+        if (!mockupEl) return;
+        let isBetaVisible = false;
+
+        function updateUI() {
+          mockupEl.classList.toggle('is-active', isBetaVisible);
+          mockupEl.setAttribute('aria-pressed', String(isBetaVisible));
+
+          if (triggerBtnEl) {
+            triggerBtnEl.classList.toggle('active', isBetaVisible);
+            triggerBtnEl.setAttribute('aria-pressed', String(isBetaVisible));
+            triggerBtnEl.querySelector('span').textContent = isBetaVisible
+              ? 'Status: Incoming (Beta)'
+              : 'Inspect Device Preview';
+          }
+
+          defaultViewEl.style.display = isBetaVisible ? 'none' : 'flex';
+          betaViewEl.style.display = isBetaVisible ? 'flex' : 'none';
+
+          if (statusReadoutEl) {
+            statusReadoutEl.textContent = isBetaVisible ? 'Incoming (Beta)' : defaultStatusText;
+            statusReadoutEl.classList.toggle('is-beta', isBetaVisible);
+          }
+
+          if (statusDescEl) {
+            statusDescEl.textContent = isBetaVisible ? betaDescText : defaultDescText;
+          }
+
+          if (captionEl) {
+            captionEl.textContent = isBetaVisible ? activeCaption : defaultCaption;
+          }
+        }
+
+        function toggleState() {
+          isBetaVisible = !isBetaVisible;
+          updateUI();
+        }
+
+        mockupEl.addEventListener('click', toggleState);
+        mockupEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleState();
+          }
+        });
+
+        if (triggerBtnEl) {
+          triggerBtnEl.addEventListener('click', toggleState);
+        }
+      }
+
+      // Initialize Wear OS Smartwatch Interaction
+      bindDeviceInteraction({
+        mockupEl: document.getElementById('watchMockup'),
+        triggerBtnEl: document.getElementById('wearTriggerBtn'),
+        defaultViewEl: document.getElementById('watchDefaultView'),
+        betaViewEl: document.getElementById('watchBetaView'),
+        statusReadoutEl: document.getElementById('wearStatusReadout'),
+        statusDescEl: document.getElementById('wearStatusDesc'),
+        captionEl: document.getElementById('watchStageCaption'),
+        defaultStatusText: 'In Development',
+        defaultDescText: 'Our initial suite of Wear OS applications is currently in active development and internal testing.',
+        betaDescText: 'Incoming (Beta) — Wear OS applications are currently in development and preparing for initial beta testing.',
+        defaultCaption: 'Click the smartwatch display to check release channel',
+        activeCaption: 'Showing current release channel • Click again to reset'
+      });
+
+      // Initialize Android Phone Interaction
+      bindDeviceInteraction({
+        mockupEl: document.getElementById('phoneMockup'),
+        triggerBtnEl: document.getElementById('phoneTriggerBtn'),
+        defaultViewEl: document.getElementById('phoneDefaultView'),
+        betaViewEl: document.getElementById('phoneBetaView'),
+        statusReadoutEl: document.getElementById('phoneStatusReadout'),
+        statusDescEl: document.getElementById('phoneStatusDesc'),
+        captionEl: document.getElementById('phoneStageCaption'),
+        defaultStatusText: 'In Development',
+        defaultDescText: 'Our Android phone applications are currently in development. Early builds are being prepared for beta release.',
+        betaDescText: 'Incoming (Beta) — Android phone applications are currently in development and scheduled for upcoming beta builds.',
+        defaultCaption: 'Click the phone screen to check release channel',
+        activeCaption: 'Showing current release channel • Click again to reset'
+      });
+
+      // 4. Scroll-Spy Active Navigation Highlighting
+      const sections = document.querySelectorAll('section[id]');
+      const allNavLinks = document.querySelectorAll('[data-nav]');
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const currentId = entry.target.getAttribute('id');
+              allNavLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('data-nav') === currentId);
+              });
+            }
+          });
+        },
+        {
+          rootMargin: '-35% 0px -55% 0px',
+          threshold: 0
+        }
+      );
+
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      // 5. Dignified Scroll Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+    })();
   </script>
 </body>
 </html>
