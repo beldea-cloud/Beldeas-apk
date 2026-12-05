@@ -1211,12 +1211,6 @@
               </a>
             </div>
 
-            <button type="button" class="inspect-trigger-btn" id="wearTriggerBtn" aria-pressed="false">
-              <span>Inspect Smartwatch Preview</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
           </div>
 
           <!-- Interactive Smartwatch Mockup Stage -->
@@ -1224,10 +1218,6 @@
             <div
               class="watch-hardware-wrap"
               id="watchMockup"
-              role="button"
-              tabindex="0"
-              aria-label="Wear OS Smartwatch Preview — Click to view release status"
-              aria-pressed="false"
             >
               <div class="watch-strap top" aria-hidden="true"></div>
 
@@ -1242,25 +1232,14 @@
                       <use href="#beldea-emblem"></use>
                     </svg>
                     <div class="watch-label">Beldea Wear</div>
-                    <div class="watch-sub">TAP DISPLAY</div>
                   </div>
 
-                  <!-- Clicked State: Development Preview -->
-                  <div class="watch-view" id="watchBetaView" style="display:none;">
-                    <div class="beta-pill-inline">
-                      <span class="status-dot pulse"></span>
-                      <span>Development Preview</span>
-                    </div>
-                    <div class="watch-label" style="font-size:0.82rem;">In Development</div>
-                    <div class="watch-sub" style="margin-top:0.2rem;">WEAR OS 4+</div>
-                  </div>
                 </div>
               </div>
 
               <div class="watch-strap bottom" aria-hidden="true"></div>
             </div>
 
-            <p class="stage-caption" id="watchStageCaption">Click the smartwatch display to check release channel</p>
           </div>
         </div>
       </div>
@@ -1493,22 +1472,6 @@
           triggerBtnEl.addEventListener('click', toggleState);
         }
       }
-
-      // Initialize Wear OS Smartwatch Interaction
-      bindDeviceInteraction({
-        mockupEl: document.getElementById('watchMockup'),
-        triggerBtnEl: document.getElementById('wearTriggerBtn'),
-        defaultViewEl: document.getElementById('watchDefaultView'),
-        betaViewEl: document.getElementById('watchBetaView'),
-        statusReadoutEl: document.getElementById('wearStatusReadout'),
-        statusDescEl: document.getElementById('wearStatusDesc'),
-        captionEl: document.getElementById('watchStageCaption'),
-        defaultStatusText: 'In Development',
-        defaultDescText: 'Our initial suite of Wear OS applications is currently in active development and internal testing.',
-        betaDescText: 'Development Preview — Wear OS applications are currently in development and being prepared for internal testing.',
-        defaultCaption: 'Click the smartwatch display to check release channel',
-        activeCaption: 'Showing current release channel • Click again to reset'
-      });
 
       // Initialize Android Phone Interaction
       bindDeviceInteraction({
