@@ -1245,11 +1245,11 @@
                     <div class="watch-sub">TAP DISPLAY</div>
                   </div>
 
-                  <!-- Clicked State: Incoming (Beta) -->
+                  <!-- Clicked State: Development Preview -->
                   <div class="watch-view" id="watchBetaView" style="display:none;">
                     <div class="beta-pill-inline">
                       <span class="status-dot pulse"></span>
-                      <span>Incoming (Beta)</span>
+                      <span>Development Preview</span>
                     </div>
                     <div class="watch-label" style="font-size:0.82rem;">In Development</div>
                     <div class="watch-sub" style="margin-top:0.2rem;">WEAR OS 4+</div>
@@ -1290,7 +1290,7 @@
                 <span class="dev-notice-state" id="phoneStatusReadout">In Development</span>
               </div>
               <p class="dev-notice-text" id="phoneStatusDesc">
-                Our Android phone applications are currently in development. Early builds are being prepared for beta release.
+                Our Android phone applications are currently in development. Early builds are being prepared for release.
               </p>
             </div>
 
@@ -1334,11 +1334,11 @@
                     <span class="phone-action-chip">Tap screen for build status</span>
                   </div>
 
-                  <!-- Clicked State: Incoming (Beta) -->
+                  <!-- Clicked State: Development Preview -->
                   <div class="phone-screen-body" id="phoneBetaView" style="display:none;">
                     <div class="beta-pill-inline" style="margin-bottom:0.85rem;font-size:0.78rem;padding:0.42rem 0.95rem;">
                       <span class="status-dot pulse"></span>
-                      <span>Incoming (Beta)</span>
+                      <span>Development Preview</span>
                     </div>
                     <div class="phone-app-title">In Development</div>
                     <p class="phone-app-sub" style="margin-bottom:0;">
@@ -1429,7 +1429,7 @@
         });
       }
 
-      // 3. Interactive Hardware Mockup State Controller ("Incoming (Beta)")
+      // 3. Interactive Hardware Mockup State Controller
       function bindDeviceInteraction({
         mockupEl,
         triggerBtnEl,
@@ -1455,7 +1455,7 @@
             triggerBtnEl.classList.toggle('active', isBetaVisible);
             triggerBtnEl.setAttribute('aria-pressed', String(isBetaVisible));
             triggerBtnEl.querySelector('span').textContent = isBetaVisible
-              ? 'Status: Incoming (Beta)'
+              ? 'Status: Development Preview'
               : 'Inspect Device Preview';
           }
 
@@ -1463,7 +1463,7 @@
           betaViewEl.style.display = isBetaVisible ? 'flex' : 'none';
 
           if (statusReadoutEl) {
-            statusReadoutEl.textContent = isBetaVisible ? 'Incoming (Beta)' : defaultStatusText;
+            statusReadoutEl.textContent = isBetaVisible ? 'Development Preview' : defaultStatusText;
             statusReadoutEl.classList.toggle('is-beta', isBetaVisible);
           }
 
@@ -1505,7 +1505,7 @@
         captionEl: document.getElementById('watchStageCaption'),
         defaultStatusText: 'In Development',
         defaultDescText: 'Our initial suite of Wear OS applications is currently in active development and internal testing.',
-        betaDescText: 'Incoming (Beta) — Wear OS applications are currently in development and preparing for initial beta testing.',
+        betaDescText: 'Development Preview — Wear OS applications are currently in development and being prepared for internal testing.',
         defaultCaption: 'Click the smartwatch display to check release channel',
         activeCaption: 'Showing current release channel • Click again to reset'
       });
@@ -1520,8 +1520,8 @@
         statusDescEl: document.getElementById('phoneStatusDesc'),
         captionEl: document.getElementById('phoneStageCaption'),
         defaultStatusText: 'In Development',
-        defaultDescText: 'Our Android phone applications are currently in development. Early builds are being prepared for beta release.',
-        betaDescText: 'Incoming (Beta) — Android phone applications are currently in development and scheduled for upcoming beta builds.',
+        defaultDescText: 'Our Android phone applications are currently in development. Early builds are being prepared for release.',
+        betaDescText: 'Development Preview — Android phone applications are currently in development and being prepared for early builds.',
         defaultCaption: 'Click the phone screen to check release channel',
         activeCaption: 'Showing current release channel • Click again to reset'
       });
