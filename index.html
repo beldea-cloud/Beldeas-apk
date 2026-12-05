@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Beldea's APKs — independent apps for Android phones and Wear OS watches.">
+  <title>Beldea's APKs — Apps by Beldea</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101110;--panel:#171917;--panel2:#1d201d;--line:#292d29;--muted:#a0a69f;--white:#f4f6f2;--green:#a4e66b;--green2:#c3f49a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0d}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em}
+    .mark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#111;font-size:21px;font-weight:900;box-shadow:0 0 28px #a4e66b20}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:550;letter-spacing:.13em;text-transform:uppercase;margin-top:-3px}
+    nav{display:flex;gap:25px;color:#c5cbc3;font-size:13px}
+    nav a:hover{color:var(--green)}
+    .hero{padding:105px 0 86px;max-width:760px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.075em;margin:23px 0 22px;font-weight:760}
+    h1 span{color:var(--green)}
+    .intro{color:var(--muted);font-size:17px;max-width:510px;margin:0}
+    .hero-foot{display:flex;align-items:center;gap:14px;margin-top:35px;font-size:12px;color:#c2c8c0}
+    .line{height:1px;width:42px;background:var(--green)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+    h2{font-size:25px;letter-spacing:-.045em;margin:0}
+    .section-head p{margin:0;color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:100px}
+    .category{position:relative;overflow:hidden;text-align:left;background:linear-gradient(145deg,#1b1f1b,#151715);border:1px solid var(--line);border-radius:18px;padding:27px;min-height:245px;cursor:pointer;transition:border-color .2s,transform .2s}
+    .category:hover{border-color:#a4e66b80;transform:translateY(-3px)}
+    .cat-icon{width:45px;height:45px;border:1px solid #a4e66b45;background:#a4e66b10;border-radius:14px;display:grid;place-items:center;color:var(--green);margin-bottom:28px}
+    .cat-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .category h3{font-size:22px;letter-spacing:-.04em;margin:0 0 5px}
+    .category p{color:var(--muted);font-size:13px;margin:0}
+    .arrow{position:absolute;right:26px;bottom:26px;color:var(--green);font-size:22px}
+    .status{display:inline-flex;align-items:center;gap:7px;margin-top:18px;border:1px solid #a4e66b35;border-radius:99px;padding:5px 9px;color:var(--green2);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .status:before{content:"";width:5px;height:5px;background:var(--green);border-radius:50%}
+    .about{border-top:1px solid var(--line);padding:30px 0 65px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+    .about strong{color:var(--white);font-weight:650}
+    .modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:20px;z-index:5}
+    .modal.open{display:grid}
+    .dialog{width:min(390px,100%);background:#191c19;border:1px solid #343a33;border-radius:20px;padding:30px;text-align:center;box-shadow:0 24px 90px #0009}
+    .dialog .cat-icon{margin:0 auto 20px}
+    .dialog h2{font-size:27px}
+    .dialog p{color:var(--muted);font-size:14px;margin:9px 0 22px}
+    .beta{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+    .close{background:#252a25;border:1px solid #3a4039;color:var(--white);border-radius:10px;padding:10px 20px;font:inherit;cursor:pointer}
+    @media(max-width:650px){.wrap{width:min(100% - 32px,520px)}header{height:68px}nav{gap:14px;font-size:11px}.hero{padding:82px 0 70px}.intro{font-size:15px}.grid{grid-template-columns:1fr;gap:12px;margin-bottom:75px}.category{min-height:215px;padding:23px}.about{padding-bottom:35px;flex-direction:column;gap:8px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Beldea's APKs home">
+      <span class="mark">B</span><span>beldea's apks<small>independent app studio</small></span>
+    </a>
+    <nav><a href="#apps">Apps</a><a href="#about">About</a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> A small independent studio</div>
+      <h1>Apps made<br>with <span>purpose.</span></h1>
+      <p class="intro">A growing collection of apps and experiences for Android phones and Wear OS watches. Built independently by Beldea.</p>
+      <div class="hero-foot"><span class="line"></span> Explore what we're building</div>
+    </section>
+
+    <section id="apps">
+      <div class="section-head"><h2>Explore platforms</h2><p>Choose your device</p></div>
+      <div class="grid">
+        <button class="category" type="button" data-platform="Wear OS">
+          <span class="cat-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="4"/><path d="M9 2.5V1h6v1.5M9 21.5V23h6v-1.5M10 7h4"/></svg></span>
+          <h3>For watches</h3><p>Small-screen apps. Made for your wrist.</p>
+          <span class="status">In development</span><span class="arrow">↗</span>
+        </button>
+        <button class="category" type="button" data-platform="Android phones">
+          <span class="cat-icon"><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></svg></span>
+          <h3>For phones</h3><p>Useful tools and experiences for Android.</p>
+          <span class="status">In development</span><span class="arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="about" id="about"><span><strong>Beldea's APKs</strong> · Independent Android development</span><span>Made with care. More coming soon.</span></footer>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="dialog">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="beta">Incoming · Beta</div>
+      <h2 id="modal-title">Coming soon.</h2>
+      <p id="modal-copy">We're working on something for this platform. Check back soon.</p>
+      <button class="close" type="button" id="close">Got it</button>
+    </div>
+  </div>
+  <script>
+    const modal=document.getElementById('modal');
+    const title=document.getElementById('modal-title');
+    const copy=document.getElementById('modal-copy');
+    document.querySelectorAll('[data-platform]').forEach(card=>card.addEventListener('click',()=>{
+      const platform=card.dataset.platform;
+      title.textContent=platform;
+      copy.textContent='Incoming (Beta). Apps for '+platform+' are currently in development. Check back soon.';
+      modal.classList.add('open');
+    }));
+    document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+  </script>
+</body>
+</html>
