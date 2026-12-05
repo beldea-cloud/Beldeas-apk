@@ -584,7 +584,7 @@
       transition: color var(--transition-fast);
     }
 
-    .dev-notice-state.is-beta {
+    .dev-notice-state.is-available {
       color: var(--accent-emerald);
     }
 
@@ -753,6 +753,23 @@
       align-items: center;
       justify-content: center;
       transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .watch-release-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.58rem;
+      margin-bottom: 0.55rem;
+      border: 1px solid var(--accent-emerald-border);
+      border-radius: 999px;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.035em;
+      white-space: nowrap;
     }
 
     .watch-logo {
@@ -1184,18 +1201,18 @@
 
             <div class="dev-notice-box">
               <div class="dev-notice-header">
-                <span class="dev-notice-label">Release Status</span>
-                <span class="dev-notice-state" id="wearStatusReadout">In Development</span>
+                <span class="dev-notice-label">Platform Status</span>
+                <span class="dev-notice-state is-available" id="wearStatusReadout">Public Release</span>
               </div>
               <p class="dev-notice-text" id="wearStatusDesc">
-                Our initial suite of Wear OS applications is currently in active development and internal testing.
+                The Wear OS release channel is now public. Available applications are listed below.
               </p>
             </div>
 
             <div class="dev-notice-box" aria-label="Snake for Wear OS app">
               <div class="dev-notice-header">
                 <span class="dev-notice-label">Featured App</span>
-                <span class="dev-notice-state is-beta">Available</span>
+                <span class="dev-notice-state is-available">Available</span>
               </div>
               <h3 style="font-size:1.05rem;font-weight:600;margin:0.35rem 0 0.45rem;color:var(--text-primary);">Snake for Wear OS</h3>
               <p class="dev-notice-text">
@@ -1228,10 +1245,15 @@
                 <div class="watch-oled">
                   <!-- Default State -->
                   <div class="watch-view" id="watchDefaultView">
+                    <span class="watch-release-badge">
+                      <span class="status-dot"></span>
+                      PUBLIC RELEASE
+                    </span>
                     <svg class="watch-logo" viewBox="0 0 100 80" aria-hidden="true">
                       <use href="#beldea-emblem"></use>
                     </svg>
                     <div class="watch-label">Beldea Wear</div>
+                    <div class="watch-sub">STABLE CHANNEL</div>
                   </div>
 
                 </div>
