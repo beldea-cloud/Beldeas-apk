@@ -1178,6 +1178,11 @@
         </div>
 
         <!-- Two Large Platform Cards -->
+        <aside role="status" class="dev-notice-box" style="max-width:none;margin-bottom:2rem;border-color:var(--accent-emerald-border);">
+          <span class="mono-tag">Development paused</span>
+          <h2 style="margin:0.75rem 0 0.4rem;">See you in summer 2027.</h2>
+          <p class="dev-notice-text">Beldea’s APKs is taking a temporary development break until the summer holidays. Existing APK downloads remain available. Thank you for your support.</p>
+        </aside>
         <div class="platform-grid">
           <a href="#wear-os" class="platform-card reveal">
             <div class="platform-card-top">
@@ -1253,10 +1258,10 @@
             <div class="dev-notice-box">
               <div class="dev-notice-header">
                 <span class="dev-notice-label">Platform Status</span>
-                <span class="dev-notice-state is-available" id="wearStatusReadout">Public Release</span>
+                <span class="dev-notice-state is-available" id="wearStatusReadout">Updates Paused</span>
               </div>
               <p class="dev-notice-text" id="wearStatusDesc">
-                The Wear OS release channel is now public. Available applications are listed below.
+                Existing Wear OS releases remain available. New development is paused until summer break 2027.
               </p>
             </div>
 
@@ -1317,13 +1322,13 @@
                   <div class="watch-view" id="watchDefaultView">
                     <span class="watch-release-badge">
                       <span class="status-dot"></span>
-                      PUBLIC RELEASE
+                      UPDATES PAUSED
                     </span>
                     <svg class="watch-logo" viewBox="0 0 100 80" aria-hidden="true">
                       <use href="#beldea-emblem"></use>
                     </svg>
                     <div class="watch-label">Beldea Wear</div>
-                    <div class="watch-sub">STABLE CHANNEL</div>
+                    <div class="watch-sub">DOWNLOADS AVAILABLE</div>
                   </div>
 
                 </div>
@@ -1358,10 +1363,10 @@
             <div class="dev-notice-box">
               <div class="dev-notice-header">
                 <span class="dev-notice-label">Release Status</span>
-                <span class="dev-notice-state" id="phoneStatusReadout">In Development</span>
+                <span class="dev-notice-state" id="phoneStatusReadout">On Pause</span>
               </div>
               <p class="dev-notice-text" id="phoneStatusDesc">
-                Our Android phone applications are currently in development. Early builds are being prepared for release.
+                Android development is paused until summer break 2027.
               </p>
             </div>
 
@@ -1401,19 +1406,19 @@
                       <use href="#beldea-emblem"></use>
                     </svg>
                     <div class="phone-app-title">Beldea's APKs</div>
-                    <p class="phone-app-sub">Native Android applications currently in development.</p>
+                    <p class="phone-app-sub">Android development resumes in summer 2027.</p>
                     <span class="phone-action-chip">Tap screen for build status</span>
                   </div>
 
-                  <!-- Clicked State: Development Preview -->
+                  <!-- Clicked State: On Pause -->
                   <div class="phone-screen-body" id="phoneBetaView" style="display:none;">
                     <div class="beta-pill-inline" style="margin-bottom:0.85rem;font-size:0.78rem;padding:0.42rem 0.95rem;">
                       <span class="status-dot pulse"></span>
-                      <span>Development Preview</span>
+                      <span>On Pause</span>
                     </div>
-                    <div class="phone-app-title">In Development</div>
+                    <div class="phone-app-title">On Pause</div>
                     <p class="phone-app-sub" style="margin-bottom:0;">
-                      First public beta APKs are actively being finalized for Android devices.
+                      Development will resume during summer break 2027.
                     </p>
                   </div>
 
@@ -1538,7 +1543,7 @@
             triggerBtnEl.classList.toggle('active', isBetaVisible);
             triggerBtnEl.setAttribute('aria-pressed', String(isBetaVisible));
             triggerBtnEl.querySelector('span').textContent = isBetaVisible
-              ? 'Status: Development Preview'
+              ? 'Status: On Pause'
               : 'Inspect Device Preview';
           }
 
@@ -1546,7 +1551,7 @@
           betaViewEl.style.display = isBetaVisible ? 'flex' : 'none';
 
           if (statusReadoutEl) {
-            statusReadoutEl.textContent = isBetaVisible ? 'Development Preview' : defaultStatusText;
+            statusReadoutEl.textContent = isBetaVisible ? 'On Pause' : defaultStatusText;
             statusReadoutEl.classList.toggle('is-beta', isBetaVisible);
           }
 
@@ -1586,9 +1591,9 @@
         statusReadoutEl: document.getElementById('phoneStatusReadout'),
         statusDescEl: document.getElementById('phoneStatusDesc'),
         captionEl: document.getElementById('phoneStageCaption'),
-        defaultStatusText: 'In Development',
-        defaultDescText: 'Our Android phone applications are currently in development. Early builds are being prepared for release.',
-        betaDescText: 'Development Preview — Android phone applications are currently in development and being prepared for early builds.',
+        defaultStatusText: 'On Pause',
+        defaultDescText: 'Android development is paused until summer break 2027.',
+        betaDescText: 'Android development is temporarily paused until summer break 2027.',
         defaultCaption: 'Click the phone screen to check release channel',
         activeCaption: 'Showing current release channel • Click again to reset'
       });
