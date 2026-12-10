@@ -1083,6 +1083,8 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       .status-dot.pulse { animation: none; }
     }
+    #summerPauseDialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(7px); }
+    body:has(#summerPauseDialog[open]) { overflow: hidden; }
   </style>
 </head>
 <body class="studio-grid-bg">
@@ -1178,11 +1180,7 @@
         </div>
 
         <!-- Two Large Platform Cards -->
-        <aside role="status" class="dev-notice-box" style="max-width:none;margin-bottom:2rem;border-color:var(--accent-emerald-border);">
-          <span class="mono-tag">Development paused</span>
-          <h2 style="margin:0.75rem 0 0.4rem;">See you in summer 2027.</h2>
-          <p class="dev-notice-text">Beldea’s APKs is taking a temporary development break until the summer holidays. Existing APK downloads remain available. Thank you for your support.</p>
-        </aside>
+        
         <div class="platform-grid">
           <a href="#wear-os" class="platform-card reveal">
             <div class="platform-card-top">
@@ -1656,6 +1654,19 @@
         revealEls.forEach((el) => el.classList.add('visible'));
       }
 
+    })();
+  </script>
+<dialog id="summerPauseDialog" aria-labelledby="summerPauseTitle" style="position:fixed;inset:0;margin:auto;width:min(90vw,480px);max-height:90vh;overflow:auto;padding:2rem;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--accent-emerald-border);border-radius:var(--radius-xl);box-shadow:0 24px 80px #0009;">
+    <span class="mono-tag">Development paused</span>
+    <h2 id="summerPauseTitle" style="font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15;margin:1rem 0;">See you in summer 2027.</h2>
+    <p class="dev-notice-text">Beldea’s APKs is taking a temporary development break until the summer holidays. Existing APK downloads remain available. Thank you for your support.</p>
+    <form method="dialog" style="margin-top:1.5rem;"><button autofocus class="inspect-trigger-btn" style="width:100%;justify-content:center;background:var(--accent-emerald);color:#07130e;font-weight:600;">Continue to website</button></form>
+  </dialog>
+  <script>
+    (function () {
+      const dialog = document.getElementById('summerPauseDialog');
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else { dialog.setAttribute('open', ''); dialog.querySelector('button').addEventListener('click', function(e) { e.preventDefault(); dialog.removeAttribute('open'); }); }
     })();
   </script>
 </body>
